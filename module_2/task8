@@ -1,0 +1,5 @@
+SELECT u.full_name, COUNT(r.event_id) AS total_events
+FROM Users u
+JOIN Registrations r ON u.user_id = r.user_id
+GROUP BY u.user_id
+HAVING COUNT(r.event_id) > 1;

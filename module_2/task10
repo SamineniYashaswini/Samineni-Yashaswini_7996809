@@ -1,0 +1,3 @@
+SELECT *
+FROM Events
+WHERE event_date > CURDATE();

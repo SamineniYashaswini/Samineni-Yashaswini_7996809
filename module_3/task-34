@@ -1,0 +1,13 @@
+module com.utils {
+    exports utils;
+}
+package utils;
+
+public class Helper {
+    public static void sayHello() {
+        System.out.println("Hello from Utils");
+    }
+}
+module com.greetings {
+    requires com.utils;
+}

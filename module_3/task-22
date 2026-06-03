@@ -1,0 +1,22 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+class FileWrite {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter text: ");
+            String data = sc.nextLine();
+
+            FileWriter writer = new FileWriter("output.txt");
+            writer.write(data);
+            writer.close();
+
+            System.out.println("Data written successfully");
+        } catch (IOException e) {
+            System.out.println("Error writing file");
+        }
+    }
+}

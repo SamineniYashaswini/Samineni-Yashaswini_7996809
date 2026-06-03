@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community Event Portal</title>
+      <link rel="stylesheet" href="styles.css">
+    <style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background-color: #f5f5f5;
+}
+.container {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+section {
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#welcomeBanner {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+}
+
+.highlight {
+    background-color: yellow;
+}
+
+table {
+    margin: auto;
+}
+
+.imgStyle {
+    border: 2px solid black;
+    width: 150px;
+    height: 100px;
+    cursor: pointer;
+}
+
+form {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid gray;
+}
+    </style>
+</head>
+<body>
+<div class="container">
+<!-- Navigation -->
+<nav>
+    <a href="#home">Home</a> |
+    <a href="#events">Events</a> |
+    <a href="#contact">Contact</a> |
+    <a href="help.html" target="_blank">Help</a>
+</nav>
+
+<section id="home">
+    <h2>Home</h2>
+
+    <div id="welcomeBanner">
+        Welcome User!
+        <span style="color:red; font-weight:bold;">
+            Special Offer Today!
+        </span>
+    </div>
+
+    <p class="highlight">Don't miss our upcoming events!</p>
+</section>
+
+<!-- Events -->
+<section id="events">
+    <h2>Events</h2>
+
+    <table>
+        <tr>
+            <td>
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a" class="imgStyle" ondblclick="enlarge(this)">
+                <p>Music Fest</p>
+            </td>
+            <td>
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" class="imgStyle" ondblclick="enlarge(this)">
+                <p>Food Carnival</p>
+            </td>
+            <td>
+                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b" class="imgStyle" ondblclick="enlarge(this)">
+                <p>Sports Day</p>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <img src="images/art_show.jpg" class="imgStyle" ondblclick="enlarge(this)">                
+                <p>Art Show</p>
+            </td>
+            <td>
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" class="imgStyle" ondblclick="enlarge(this)">
+                <p>Tech Meet</p>
+            </td>
+            <td>
+                <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e" class="imgStyle" ondblclick="enlarge(this)">
+                <p>Dance Night</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Form -->
+    <form onsubmit="showMessage(); return false;">
+
+        <input type="text" placeholder="Enter Name" required autofocus><br><br>
+
+        <input type="email" placeholder="Enter Email" required><br><br>
+
+        <input type="date" required><br><br>
+
+        <input type="text" placeholder="Phone Number" onblur="validatePhone(this)"><br><br>
+
+        <select id="eventType" onchange="showFee()">
+            <option value="">Select Event</option>
+            <option value="100">Music - ₹100</option>
+            <option value="200">Food - ₹200</option>
+        </select><br><br>
+
+        <textarea placeholder="Enter Message"></textarea><br><br>
+
+        <textarea onkeyup="countChars(this)" placeholder="Feedback"></textarea>
+        <p>Characters: <span id="charCount">0</span></p>
+
+        <button onclick="confirmSubmit()">Submit</button>
+
+        <p>Fee: <span id="fee"></span></p>
+
+        <output id="outputMsg"></output>
+    </form>
+<!-- Video Section -->
+<h2 style="text-align:center; margin-top:40px;">Community Event Highlights</h2>
+
+<div style="display:flex; justify-content:center; margin-top:20px;">
+    <iframe 
+        width="90%" 
+        height="500px"
+        src="10612776-hd_1920_1080_25fps.mp4"
+        title="Event Highlights"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+
+    <p id="videoMsg"></p>
+
+    <button onclick="clearData()">Clear Preferences</button>
+
+    <br><br>
+    <button onclick="findLocation()">Find Nearby Events</button>
+    <p id="location"></p>
+
+</section>
+<!-- contact -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: support@events.com</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Community Portal</p>
+</footer>
+
+</div>
+
+<script>
+
+function showFee() {
+    let fee = document.getElementById("eventType").value;
+    document.getElementById("fee").innerText = fee;
+    localStorage.setItem("event", fee);
+}
+
+function confirmSubmit() {
+    alert("Form Submitted!");
+}
+
+function showMessage() {
+    document.getElementById("outputMsg").innerText = "Registration Successful!";
+}
+
+function validatePhone(el) {
+    if (el.value.length < 10) {
+        alert("Invalid phone number");
+    }
+}
+
+function countChars(el) {
+    document.getElementById("charCount").innerText = el.value.length;
+}
+
+function enlarge(img) {
+    img.style.width = "300px";
+    img.style.height = "200px";
+}
+
+function videoReady() {
+    document.getElementById("videoMsg").innerText = "Video ready to play";
+}
+
+window.onbeforeunload = function() {
+    return "Are you sure you want to leave?";
+};
+
+window.onload = function() {
+    let saved = localStorage.getItem("event");
+    if (saved) {
+        document.getElementById("eventType").value = saved;
+    }
+};
+
+function clearData() {
+    localStorage.clear();
+    sessionStorage.clear();
+    alert("Preferences Cleared!");
+}
+function findLocation() {
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            document.getElementById("location").innerText =
+                "Lat: " + pos.coords.latitude +
+                " | Lon: " + pos.coords.longitude;
+        },
+        function() {
+            alert("Permission denied or error");
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 5000
+        }
+    );
+}
+</script>
+</body>
+</html>

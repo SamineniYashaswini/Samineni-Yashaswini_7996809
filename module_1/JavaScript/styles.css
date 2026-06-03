@@ -1,0 +1,147 @@
+/* GENERAL */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+/* HEADER */
+header {
+    background: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* NAVIGATION */
+.navMenu {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+.navMenu li {
+    margin: 10px;
+}
+
+.navMenu a {
+    color: white;
+    text-decoration: none;
+}
+
+/* LINK STATES */
+a:hover { color: yellow; }
+a:active { color: red; }
+a:visited { color: lightgray; }
+
+/* CONTROLS */
+.controls {
+    text-align: center;
+    margin: 20px;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* VIDEO */
+.videoSection {
+    text-align: center;
+    margin: 20px;
+}
+
+video {
+    width: 80%;
+    max-width: 600px;
+}
+
+/* EVENTS */
+.events {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* EVENT CARD */
+.eventCard {
+    border: 2px solid #333;
+    padding: 15px;
+    margin: 15px;
+    width: 250px;
+    background: white;
+}
+
+/* TABLE */
+table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #ddd;
+}
+
+/* MULTI COLUMN */
+.news p {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+    padding: 20px;
+}
+
+/* FORM */
+form {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+input:focus {
+    outline: 3px solid blue;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    .navMenu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .events {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    video {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
